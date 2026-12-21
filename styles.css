@@ -867,7 +867,35 @@ img {
 .modal-desc {
   font-size: 13px;
   color: var(--muted);
+  margin: 0 0 14px;
+}
+
+.modal-specs {
+  display: grid;
+  gap: 8px;
   margin: 0 0 20px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.modal-spec-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 10px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.modal-spec-row dt {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.modal-spec-row dd {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .modal-close {

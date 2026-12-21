@@ -151,7 +151,7 @@ function getProductFromCard(card) {
     category: card.getAttribute("data-category"),
     image: card.getAttribute("data-image"),
     desc: card.getAttribute("data-desc") || "Quality audio gear built for clear, everyday listening.",
-    url: card.getAttribute("data-url") || ""
+    specs: card.getAttribute("data-specs") || ""
   };
 }
 
@@ -209,9 +209,10 @@ function createModalIfNeeded() {
     '      <h2 id="modal-title"></h2>' +
     '      <p id="modal-price" class="modal-price"></p>' +
     '      <p id="modal-desc" class="modal-desc"></p>' +
+    '      <dl id="modal-specs" class="modal-specs"></dl>' +
     '      <div class="hero-actions">' +
     '        <button id="modal-add-btn" class="button" type="button">Add to Bag</button>' +
-    '        <a id="modal-official-link" class="button button-outline" href="#" target="_blank" rel="noopener">Official Site</a>' +
+    '        <button id="modal-close-secondary" class="button button-outline" type="button">Close</button>' +
     '      </div>' +
     '    </div>' +
     '  </div>' +
@@ -221,9 +222,11 @@ function createModalIfNeeded() {
 
   const backdrop = document.getElementById("product-modal");
   const closeBtn = document.getElementById("modal-close");
+  const closeSecondaryBtn = document.getElementById("modal-close-secondary");
   const modalAddBtn = document.getElementById("modal-add-btn");
 
   closeBtn.addEventListener("click", closeProductModal);
+  closeSecondaryBtn.addEventListener("click", closeProductModal);
   backdrop.addEventListener("click", function (event) {
     if (event.target === backdrop) {
       closeProductModal();
@@ -249,12 +252,29 @@ function openProductModal(product) {
   document.getElementById("modal-price").textContent = formatPrice(product.price);
   document.getElementById("modal-desc").textContent = product.desc;
 
-  const officialLink = document.getElementById("modal-official-link");
-  if (product.url) {
-    officialLink.href = product.url;
-    officialLink.style.display = "inline-flex";
+  const specsList = document.getElementById("modal-specs");
+  specsList.innerHTML = "";
+  if (product.specs) {
+    const entries = product.specs.split("|");
+    for (let i = 0; i < entries.length; i++) {
+      const parts = entries[i].split(":");
+      if (parts.length >= 2) {
+        const label = parts[0].trim();
+        const value = parts.slice(1).join(":").trim();
+        const row = document.createElement("div");
+        row.className = "modal-spec-row";
+        const dt = document.createElement("dt");
+        dt.textContent = label;
+        const dd = document.createElement("dd");
+        dd.textContent = value;
+        row.appendChild(dt);
+        row.appendChild(dd);
+        specsList.appendChild(row);
+      }
+    }
+    specsList.style.display = "grid";
   } else {
-    officialLink.style.display = "none";
+    specsList.style.display = "none";
   }
 
   document.getElementById("product-modal").classList.add("open");
