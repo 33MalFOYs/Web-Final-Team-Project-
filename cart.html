@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Bag — Soundwave Audio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="product-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">soundwave<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Shop</a>
+      <a href="headphones.html">Headphones</a>
+      <a href="earbuds.html">Earbuds</a>
+      <a href="earphones.html">Earphones</a>
+      <a class="active" href="cart.html">Bag <span class="cart-count">0</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section-wrap cart-page">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR BAG</p>
+          <h1>ទិញមួយពីរទៀតទៅ ប្រញាប់ទៅណា?</h1>
+        </div>
+        <span id="cart-item-count" class="sample-label">0 ITEMS</span>
+      </div>
+
+      <div id="empty-cart" class="empty-cart" style="display: none;">
+        <h2>Your bag is empty</h2>
+        <p>Looks like you haven't added any audio gear yet.</p>
+        <a class="button" href="headphones.html">Start Shopping →</a>
+      </div>
+
+      <div id="cart-box" class="cart-box">
+        <div id="cart-items-list" class="cart-items">
+          <article class="cart-item-row">
+            <div>
+              <h3>Choose an item from the shop</h3>
+              <p>Each product sends its order details directly to the seller on Telegram.</p>
+            </div>
+          </article>
+        </div>
+
+        <aside class="summary">
+          <h3>Order summary</h3>
+          <p><span>Subtotal</span><span id="subtotal-price">$0.00</span></p>
+          <p><span>Shipping (Free over $100)</span><span id="shipping-price">Free</span></p>
+          <p class="total"><span>Total</span><strong id="total-price">$0.00</strong></p>
+          <a id="telegram-order-link" class="button checkout" href="https://t.me/soundwave_orders_bot?start=order" target="_blank" rel="noopener noreferrer">Send cart to Telegram bot <span>→</span></a>
+          <a class="button button-outline clear-cart-btn" href="index.html">Continue shopping</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="index.html">soundwave<span>.</span></a>
+    <p>Good things sound better together.</p>
+    <a href="mailto:hello@soundwave.example">hello@soundwave.example</a>
+    <small>© 2026 Soundwave Audio</small>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
