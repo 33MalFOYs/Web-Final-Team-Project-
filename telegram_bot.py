@@ -42,10 +42,10 @@ PRODUCTS = {
     "p2": ("Sennheiser IE 900", 1299.95),
     "p3": ("Sennheiser IE 200", 149.95),
     "p4": ("Kiwi Ears Cadenza II", 39.00),
-    "p5": ("Simgot EG280", 79.99),
+    "p5": ("Simgot EG280", 79.00),
     "p6": ("Meze Audio Alba", 159.00),
-    "p7": ("Etymotic ER4XR", 349.00),
-    "p8": ("Softears Volume S", 299.00),
+    "p7": ("Etymotic ER4XR", 285.00),
+    "p8": ("Softears Volume S", 319.00),
     "p9": ("FiiO FA19", 999.00),
 }
 

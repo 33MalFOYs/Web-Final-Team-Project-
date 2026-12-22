@@ -522,12 +522,22 @@ img {
 }
 
 .category-hero h1 {
-  font-size: 48px;
-  margin-bottom: 10px;
+  font-size: 42px;
+  line-height: 1.65;
+  letter-spacing: 0;
+  margin-bottom: 14px;
+}
+
+.category-hero h1 em {
+  display: inline-block;
+  margin-top: 8px;
+  font-style: italic;
 }
 
 .category-hero p {
   margin: 0;
+  max-width: 560px;
+  line-height: 1.7;
 }
 
 .category-grid {
@@ -1078,7 +1088,8 @@ footer small {
   }
 
   .category-hero h1 {
-    font-size: 36px;
+    font-size: 28px;
+    line-height: 1.7;
   }
 
   .cart-box {
