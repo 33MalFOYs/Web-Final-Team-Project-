@@ -127,8 +127,7 @@ img {
 }
 
 .hero h1,
-.category-hero h1,
-.payment-page h1 {
+.category-hero h1 {
   font-family: var(--serif);
   font-size: 56px;
   font-weight: 500;
@@ -138,8 +137,7 @@ img {
 }
 
 .hero h1 em,
-.category-hero h1 em,
-.payment-page h1 em {
+.category-hero h1 em {
   font-weight: 500;
   color: var(--accent);
 }
@@ -545,8 +543,7 @@ img {
 }
 
 /* Shopping Bag Page */
-.cart-page,
-.payment-page {
+.cart-page {
   max-width: 980px;
 }
 
@@ -712,100 +709,9 @@ img {
   margin-top: 4px;
 }
 
-.summary small,
-.payment-form small {
+.summary small {
   font-size: 11px;
   color: var(--muted);
-}
-
-/* Payment & Checkout Page */
-.payment-page h1 {
-  margin-bottom: 22px;
-}
-
-.payment-layout {
-  display: grid;
-  grid-template-columns: 3fr 2fr;
-  gap: 24px;
-  align-items: start;
-}
-
-.payment-form {
-  padding: 26px;
-  border: 1px solid var(--line);
-  background-color: #ffffff;
-  display: grid;
-  gap: 16px;
-  border-radius: 15px;
-}
-
-.payment-form h2 {
-  font-family: var(--serif);
-  font-size: 18px;
-  font-weight: 500;
-  margin: 4px 0 0;
-}
-
-.payment-form label {
-  display: grid;
-  gap: 6px;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.payment-form input,
-.payment-form select {
-  width: 100%;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background-color: #ffffff;
-  padding: 11px 12px;
-  font-family: var(--sans);
-  font-size: 13px;
-  color: var(--ink);
-}
-
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-
-.order-items-mini {
-  border-bottom: 1px solid #dcdcdc;
-  padding-bottom: 10px;
-  margin-bottom: 10px;
-}
-
-.order-items-mini div {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 12px;
-  margin-bottom: 6px;
-}
-
-.order-success {
-  display: none;
-  padding: 36px;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  background-color: var(--surface);
-  max-width: 620px;
-}
-
-.order-success h2 {
-  font-family: var(--serif);
-  font-size: 32px;
-  font-weight: 500;
-  margin: 0 0 10px;
-}
-
-.order-success p {
-  font-size: 13px;
-  color: var(--muted);
-  margin: 6px 0;
 }
 
 /* Product Details Modal */
@@ -997,10 +903,6 @@ footer small {
   .product-image {
     height: 210px;
   }
-
-  .payment-layout {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* Phone Layout */
@@ -1109,15 +1011,6 @@ footer small {
     padding: 20px;
   }
 
-  .payment-page h1 {
-    font-size: 36px;
-  }
-
-  .payment-form {
-    padding: 18px;
-  }
-
-  .form-row,
   .modal-box {
     grid-template-columns: 1fr;
   }
