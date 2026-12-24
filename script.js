@@ -441,89 +441,6 @@ function clearCart() {
   renderCartPage();
 }
 
-// 12. Setup Checkout Page (payment.html)
-function setupCheckoutPage() {
-  const form = document.getElementById("checkout-form");
-  if (!form) {
-    return;
-  }
-
-  const cart = getCart();
-  const miniList = document.getElementById("checkout-items");
-  const payBtn = document.getElementById("pay-button");
-  const emptyNotice = document.getElementById("checkout-empty");
-  const paymentLayout = document.getElementById("payment-layout");
-
-  if (cart.length === 0) {
-    paymentLayout.style.display = "none";
-    emptyNotice.style.display = "block";
-    return;
-  }
-
-  let subtotal = 0;
-  miniList.innerHTML = "";
-
-  for (let i = 0; i < cart.length; i++) {
-    const item = cart[i];
-    subtotal += item.price * item.qty;
-
-    const line = document.createElement("div");
-    line.innerHTML =
-      "<span>" + item.name + " &times; " + item.qty + "</span>" +
-      "<strong>" + formatPrice(item.price * item.qty) + "</strong>";
-    miniList.appendChild(line);
-  }
-
-  const shipping = subtotal >= 100 ? 0 : 10;
-  const total = subtotal + shipping;
-
-  document.getElementById("checkout-subtotal").textContent = formatPrice(subtotal);
-  document.getElementById("checkout-shipping").textContent = shipping === 0 ? "Free" : formatPrice(shipping);
-  document.getElementById("checkout-total").textContent = formatPrice(total);
-  payBtn.textContent = "Place Order · " + formatPrice(total);
-
-  // Toggle card inputs when payment method changes
-  const methodSelect = document.getElementById("payment-method");
-  const cardFields = document.getElementById("card-fields");
-
-  if (methodSelect && cardFields) {
-    methodSelect.addEventListener("change", function () {
-      const inputs = cardFields.querySelectorAll("input");
-      if (methodSelect.value === "cod") {
-        cardFields.style.display = "none";
-        for (let i = 0; i < inputs.length; i++) {
-          inputs[i].required = false;
-        }
-      } else {
-        cardFields.style.display = "grid";
-        for (let i = 0; i < inputs.length; i++) {
-          inputs[i].required = true;
-        }
-      }
-    });
-  }
-
-  // Handle form submit
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    const customerName = document.getElementById("customer-name").value.trim();
-    const customerEmail = document.getElementById("customer-email").value.trim();
-    const orderNumber = "SW-" + Math.floor(1000 + Math.random() * 9000);
-
-    document.getElementById("confirm-order-id").textContent = "#" + orderNumber;
-    document.getElementById("confirm-name").textContent = customerName;
-    document.getElementById("confirm-email").textContent = customerEmail;
-    document.getElementById("confirm-total").textContent = formatPrice(total);
-
-    paymentLayout.style.display = "none";
-    document.getElementById("order-confirmation").style.display = "block";
-
-    // Clear cart after successful order
-    saveCart([]);
-  });
-}
-
 // Run everything when the page finishes loading
 document.addEventListener("DOMContentLoaded", function () {
   updateCartCount();
@@ -531,7 +448,6 @@ document.addEventListener("DOMContentLoaded", function () {
   setupProductCards();
   setupSearchAndSort();
   renderCartPage();
-  setupCheckoutPage();
 
   const clearBtn = document.getElementById("clear-cart-btn");
   if (clearBtn) {
